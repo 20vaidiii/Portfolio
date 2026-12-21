@@ -125,8 +125,60 @@ export const PROJECTS = [
     ],
     gradient: "from-[#C6EBFD] via-[#E0FFFA] to-[#FCE2DA]",
     accent: "#7AACEB",
+    badge: "MERN + AI Insights",
+    previewCards: [
+      {
+        label: "Architecture",
+        value: "React Context API → Axios → Node/Express → MongoDB",
+      },
+      {
+        label: "Security & AI",
+        value: "Google Sign-In • Email OTP Reset • Unusual Spend Alerts",
+      },
+    ],
+    footerNote: "Deployed on Vercel: spendwise-student.vercel.app",
     demo: "https://spendwise-student.vercel.app",
     github: "https://github.com/",
+  },
+  {
+    number: "02",
+    title: "EcoBuddy",
+    subtitle: "Eco-Friendly Lifestyle & Sustainability Web App",
+    status: "Completed • Live on Vercel",
+    featured: true,
+    description:
+      "A responsive sustainability web application designed to help users adopt eco-friendly habits, track daily green actions, and measure their positive environmental impact through an engaging, user-friendly interface.",
+    highlights: [
+      "Reusable, modular React UI styled with Tailwind CSS for a clean, responsive experience",
+      "Daily eco-habit tracking, sustainability tips & personal green progress dashboard",
+      "Interactive state management & smooth form validation for logging eco activities",
+      "RESTful API integration with backend data storage & deployed live on Vercel",
+    ],
+    tech: [
+      "React.js",
+      "JavaScript (ES6+)",
+      "Tailwind CSS",
+      "REST APIs",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+    ],
+    gradient: "from-[#E0FFFA] via-[#DCFCE7] to-[#C6EBFD]",
+    accent: "#4F927D",
+    badge: "Full-Stack Green Tech",
+    previewCards: [
+      {
+        label: "Core Focus",
+        value: "Daily Eco-Habits • Green Tips • Impact Tracking",
+      },
+      {
+        label: "Tech Highlights",
+        value: "Responsive React UI • Tailwind CSS • RESTful APIs",
+      },
+    ],
+    footerNote: "Deployed on Vercel: frontend-tau-black-13.vercel.app",
+    demo: "https://frontend-tau-black-13.vercel.app",
+    github: "https://github.com/20vaidiii/EcoBuddy",
   },
 ];
 
