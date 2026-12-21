@@ -12,8 +12,11 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = process.env.PORT || 5001;
 
-const DATA_DIR = path.join(__dirname, "data");
-const STORE_PATH = path.join(DATA_DIR, "store.json");
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const DATA_DIR = IS_VERCEL ? "/tmp" : path.join(__dirname, "data");
+const STORE_PATH = IS_VERCEL
+  ? path.join("/tmp", "vaidehi-portfolio-store.json")
+  : path.join(DATA_DIR, "store.json");
 const DIST_DIR = path.join(__dirname, "..", "dist");
 
 const DEFAULT_STORE = {
@@ -214,8 +217,8 @@ app.get("/api/messages", (_req, res) => {
   });
 });
 
-// Serve built Vite frontend if available
-if (fs.existsSync(DIST_DIR)) {
+// Serve built Vite frontend if available (local production)
+if (!IS_VERCEL && fs.existsSync(DIST_DIR)) {
   app.use(express.static(DIST_DIR));
   app.get("/{*splat}", (req, res, next) => {
     if (req.path.startsWith("/api")) return next();
@@ -223,6 +226,10 @@ if (fs.existsSync(DIST_DIR)) {
   });
 }
 
-app.listen(PORT, () => {
-  console.log(`Portfolio backend running on http://localhost:${PORT}`);
-});
+if (!IS_VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Portfolio backend running on http://localhost:${PORT}`);
+  });
+}
+
+export default app;
